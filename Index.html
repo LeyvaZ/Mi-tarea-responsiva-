@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Datos - Tarea</title>
+    <style>
+        /* CSS ADAPTATIVO Y RESPONSIVO */
+        :root { --main: #1a1a2e; --accent: #4ecca3; }
+        body { font-family: sans-serif; margin: 0; background: #f0f4f8; }
+        .navbar { display: flex; justify-content: space-between; padding: 1rem 5%; background: var(--main); color: white; }
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; }
+        .chart-bg { background: #eee; height: 12px; border-radius: 10px; margin: 20px 0; overflow: hidden; }
+        .bar { height: 100%; width: 0; background: var(--accent); animation: load 2s ease-out forwards; }
+        @keyframes load { to { width: var(--w); } }
+        .card-btn { border: 2px solid var(--accent); background: transparent; padding: 10px 20px; border-radius: 20px; cursor: pointer; }
+        @media (max-width: 600px) { .navbar { flex-direction: column; text-align: center; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar"><div>EcoData<strong>Pro</strong></div></nav>
+    <div class="container">
+        <h1>Monitoreo Ambiental</h1>
+        <div class="stats-grid">
+            <div class="card">
+                <h3>Calidad del Aire</h3>
+                <div class="chart-bg"><div class="bar" style="--w: 90%;"></div></div>
+                <button class="card-btn" onclick="alert('Datos actualizados')">Ver detalles</button>
+            </div>
+            <div class="card">
+                <h3>Nivel de Agua</h3>
+                <div class="chart-bg"><div class="bar" style="--w: 60%; background:#3498db;"></div></div>
+                <button class="card-btn" onclick="alert('Sincronizando...')">Ver detalles</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        console.log("Página cargada correctamente");
+    </script>
+</body>
+</html>
